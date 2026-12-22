@@ -71,31 +71,31 @@ export function IllusionCard({ entry, selected = false, onSelect, index }: Illus
         }`}
       />
 
-      <header className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <div className="flex items-baseline gap-2">
-            {index !== undefined && (
-              <span aria-hidden="true" className="shrink-0 font-mono text-[10px] text-muted">
-                {String(index).padStart(2, '0')}
-              </span>
-            )}
-            <h3 className="text-[15px] leading-snug font-semibold tracking-tight text-paper">
-              {entry.name}
-            </h3>
-          </div>
-          {/* 原題はラテン文字のみなので等幅で問題ない（index.css 冒頭のコメント参照:
-              和文混じりの文には font-mono を使わない） */}
-          <p className="mt-0.5 truncate font-mono text-[10px] tracking-[0.06em] text-muted uppercase">
-            {entry.originalName}
-          </p>
+      {/* 分類バッジは見出しの横ではなく上の段に置く。横に並べると見出しの幅が
+          バッジぶん削られ、「トランプマークの変身立 / 体」のように語の途中で折り返していた */}
+      <header className="min-w-0">
+        <div className="flex items-center gap-2">
+          {index !== undefined && (
+            <span aria-hidden="true" className="font-mono text-[10px] text-muted">
+              {String(index).padStart(2, '0')}
+            </span>
+          )}
+          <span
+            className={`border px-1.5 py-0.5 font-mono text-[10px] tracking-wide whitespace-nowrap ${
+              buildable ? 'border-accent/40 text-accent' : 'border-sky-400/40 text-sky-300'
+            }`}
+          >
+            {CATEGORY_LABELS[entry.category]}
+          </span>
         </div>
-        <span
-          className={`shrink-0 border px-1.5 py-0.5 font-mono text-[10px] tracking-wide whitespace-nowrap ${
-            buildable ? 'border-accent/40 text-accent' : 'border-sky-400/40 text-sky-300'
-          }`}
-        >
-          {CATEGORY_LABELS[entry.category]}
-        </span>
+        <h3 className="mt-1.5 text-[15px] leading-snug font-semibold tracking-tight text-paper">
+          {entry.name}
+        </h3>
+        {/* 原題はラテン文字のみなので等幅で問題ない（index.css 冒頭のコメント参照:
+            和文混じりの文には font-mono を使わない） */}
+        <p className="mt-0.5 truncate font-mono text-[10px] tracking-[0.06em] text-muted uppercase">
+          {entry.originalName}
+        </p>
       </header>
 
       <dl className="flex flex-col gap-2.5 text-xs">
