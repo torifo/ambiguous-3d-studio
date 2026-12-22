@@ -60,7 +60,7 @@ export default defineConfig({
     },
   },
   webServer: {
-    command: `npm run build:e2e && npm run preview -- --port ${PORT} --strictPort`,
+    command: `npm run build:e2e && npm run preview -- --host 127.0.0.1 --port ${PORT} --strictPort`,
     url: BASE_URL,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
