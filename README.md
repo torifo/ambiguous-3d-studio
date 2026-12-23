@@ -84,4 +84,8 @@ WebAR（Phase 3）は `VITE_ENABLE_AR=true` のローカルビルドでのみ有
 
 ## ライセンス
 
+© 2026 torifo. All rights reserved.
+
+無断での利用・改変・再配布はできません。
+
 同梱フォントは [Inter](https://github.com/rsms/inter)（SIL Open Font License 1.1、[全文](public/fonts/OFL.txt)）。
